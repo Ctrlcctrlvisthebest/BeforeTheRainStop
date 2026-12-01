@@ -579,6 +579,13 @@ function App() {
             </a>
           )}
           <button
+            className="language"
+            aria-label={t("切换语言")}
+            onClick={() => setLanguage(language === "zh" ? "en" : "zh")}
+          >
+            中文 / EN
+          </button>
+          <button
             className="settings-button"
             aria-label={t("设置")}
             aria-controls="game-settings"
@@ -619,7 +626,6 @@ function App() {
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         language={language}
-        onLanguageChange={setLanguage}
         audio={audio}
         quality={quality}
         onQualityChange={setQuality}

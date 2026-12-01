@@ -13,7 +13,6 @@ type Props = {
   open: boolean;
   onClose: () => void;
   language: Language;
-  onLanguageChange: (language: Language) => void;
   audio: ComponentProps<typeof MusicControls>["audio"];
   quality: QualityMode;
   onQualityChange: (quality: QualityMode) => void;
@@ -33,7 +32,6 @@ export function GameSettings({
   open,
   onClose,
   language,
-  onLanguageChange,
   audio,
   quality,
   onQualityChange,
@@ -89,16 +87,6 @@ export function GameSettings({
           </button>
         </div>
         <p className="settings-note">{t("用半透明色块标出雨区与风区。")}</p>
-        <div className="settings-row">
-          <span>{t("语言")}</span>
-          <button
-            className="language"
-            aria-label={t("切换语言")}
-            onClick={() => onLanguageChange(language === "zh" ? "en" : "zh")}
-          >
-            中文 / EN
-          </button>
-        </div>
       </section>
       <section className="settings-section">
         <h3>{t("玩法与引导")}</h3>

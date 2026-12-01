@@ -7,7 +7,6 @@ const english: Record<string, string> = {
   雨风范围提示: "Rain & wind areas",
   开启: "On",
   关闭: "Off",
-  语言: "Language",
   玩法与引导: "Play & guidance",
   玩法引导: "Guidance",
   "用半透明色块标出雨区与风区。":

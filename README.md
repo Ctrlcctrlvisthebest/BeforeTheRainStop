@@ -290,6 +290,10 @@ TEST_SERVER=https://before-the-rain-rooms-github.zoeli2010xl.workers.dev npm run
 
 GitHub Pages 保留原发布工作流，构建从 `.env.production` 的 `VITE_CAMPAIGN_SERVER_URL` 读取 `https://before-the-rain-rooms-github.zoeli2010xl.workers.dev`。普通本地构建的 `.env.production` 使用相同地址。执行 `npm run deploy:server` 会使用 `wrangler.github.jsonc` 发布独立服务；`wrangler.jsonc` 对应旧 Toy 服务，本次不部署它。更新 GitHub 不会自动上传 Toy 包。
 
+### 2.17.1 · 主页语言切换
+
+语言切换移回主页顶部，与设置入口并排；手机游戏中可从菜单切换。中英文选择继续在本机保存，切换时保留当前游戏进度。
+
 ### 2.17.0 · 设置页与天气范围提示
 
 - 音乐、音效、画质、字号、雨速、引导、语言和操作说明统一收进设置页；关闭设置保留播放器和当前游戏，单人打开设置时暂停。

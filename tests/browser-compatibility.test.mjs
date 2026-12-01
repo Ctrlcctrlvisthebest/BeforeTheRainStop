@@ -596,10 +596,29 @@ for (const language of ["zh", "en"])
         );
         assert.equal(translateEligibleText(w), 0);
         const frames = w.testFrames;
-        await p.openSettings();
-        w.document.querySelector(".settings-panel button.language").click();
+        const tools = w.document.querySelector(
+          'button[aria-controls="game-tools"]',
+        );
+        if (compact) {
+          tools.click();
+          await settle();
+          assert.equal(tools.getAttribute("aria-expanded"), "true");
+          assert.ok(
+            w.document.querySelector("main").classList.contains("tools-open"),
+          );
+        }
+        assert.equal(w.document.querySelector(".settings-scrim").hidden, true);
+        assert.equal(
+          w.document.querySelector(".settings-panel button.language"),
+          null,
+        );
+        w.document.querySelector(".tools button.language").click();
         await settle();
-        await p.closeSettings();
+        if (compact) {
+          tools.click();
+          await settle();
+          assert.equal(tools.getAttribute("aria-expanded"), "false");
+        }
         await tick();
         assert.equal(
           w.testGame.id,
